@@ -108,8 +108,14 @@ local function Draw()
             end
         end
     end
-    frame.fold:SetText(open and "-" or "+")
-    frame:SetHeight(open and (74 + (shown > 0 and shown * 25 + 8 or 0)) or 44)
+    -- folded, it is just a little tab with a plus
+    for _, part in ipairs(frame.big) do part:SetShown(open) end
+    frame.tab:SetShown(not open)
+    if open then
+        frame:SetSize(WIDTH, 74 + (shown > 0 and shown * 25 + 8 or 0))
+    else
+        frame:SetSize(150, 24)
+    end
 end
 
 local function Build()
@@ -133,15 +139,16 @@ local function Build()
     frame:SetClampedToScreen(true)
     frame:RegisterForDrag("LeftButton")
     frame:SetScript("OnDragStart", frame.StartMoving)
-    frame:SetScript("OnDragStop", function(self)
-        self:StopMovingOrSizing()
-        local x, y = self:GetLeft(), self:GetTop()
+    local function drop()
+        frame:StopMovingOrSizing()
+        local x, y = frame:GetLeft(), frame:GetTop()
         if x and y then
             Saved().pos = { x, y }
-            self:ClearAllPoints()
-            self:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", x, y)
+            frame:ClearAllPoints()
+            frame:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", x, y)
         end
-    end)
+    end
+    frame:SetScript("OnDragStop", drop)
 
     local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("TOP", 0, -8)
@@ -159,11 +166,29 @@ local function Build()
     cog:SetPoint("CENTER")
     gear:SetScript("OnEnter", function(self) Tip(self, "Settings", "Turn things on or off, change colours") end)
     gear:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    frame.fold = Button(frame, "-", 24, function()
+    local function flip()
         Saved().small = not Saved().small
         Draw()
-    end)
+    end
+    frame.fold = Button(frame, "-", 24, flip)
     frame.fold:SetPoint("TOPRIGHT", -8, -8)
+
+    frame.big = { title, version, gear, frame.fold }
+
+    local chip = CreateFrame("Button", nil, frame)
+    chip:SetAllPoints()
+    local icon = chip:CreateTexture(nil, "ARTWORK")
+    icon:SetTexture(ART .. ns.Theme.Keys())
+    icon:SetSize(18, 18)
+    icon:SetPoint("LEFT", 5, 0)
+    local name = chip:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    name:SetPoint("LEFT", icon, "RIGHT", 6, 0)
+    name:SetText("|cffc79cffShortNRetro|r  +")
+    chip:SetScript("OnClick", flip)
+    chip:RegisterForDrag("LeftButton")
+    chip:SetScript("OnDragStart", function() frame:StartMoving() end)
+    chip:SetScript("OnDragStop", drop)
+    frame.tab = chip
 
     for i, tab in ipairs(TABS) do
         local b = Button(frame, tab.name, 66, function()

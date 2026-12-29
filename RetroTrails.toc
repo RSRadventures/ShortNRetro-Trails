@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: ShortNRetro Forever
 ## Notes: Step-by-step quest chains, breadcrumbs and group progress. Reads QuestieDB quest data.
-## Version: 0.65.0
+## Version: 0.65.1
 ## IconTexture: Interface\AddOns\RetroTrails\Art\Icon
 ## OptionalDeps: Questie, QuestieDB, Grail, Wholly, TomTom
 ## SavedVariables: RetroTrailsDB
