@@ -1,0 +1,35 @@
+## Interface: 16001
+## Title: ShortNRetro Forever
+## Notes: Step-by-step quest chains, breadcrumbs and group progress. Reads QuestieDB quest data.
+## Version: 0.65.0
+## IconTexture: Interface\AddOns\RetroTrails\Art\Icon
+## OptionalDeps: Questie, QuestieDB, Grail, Wholly, TomTom
+## SavedVariables: RetroTrailsDB
+
+Data.lua
+Comms.lua
+Theme.lua
+UI.lua
+Journal.lua
+Map.lua
+QuestMap.lua
+Route.lua
+ClothData.lua
+Crafts.lua
+Nodes.lua
+PetData.lua
+Pets.lua
+PetAlert.lua
+Dungeons.lua
+Tactics.lua
+Picks.lua
+Talents.lua
+Rewards.lua
+Trainer.lua
+Ranks.lua
+Town.lua
+Flights.lua
+Warning.lua
+Menu.lua
+Settings.lua
+Core.lua

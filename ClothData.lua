@@ -1,0 +1,66 @@
+-- Where cloth drops: the busiest zones for each kind, with the thickest spot in each.
+-- Worked out from the Forever data of QuestieDB (https://github.com/Questie/QuestieDB),
+-- which is licensed under the GNU GPL version 3. This file is shared under the same licence.
+local _, ns = ...
+
+ns.ClothData = {
+    [2589] = { -- Linen Cloth
+        { area = 17, count = 906, low = 10, high = 21, x = 41.0, y = 14.8 },
+        { area = 215, count = 853, low = 5, high = 12, x = 58.0, y = 47.0 },
+        { area = 40, count = 758, low = 10, high = 20, x = 40.5, y = 78.5 },
+        { area = 12, count = 716, low = 5, high = 12, x = 41.9, y = 81.3 },
+        { area = 130, count = 651, low = 11, high = 21, x = 60.2, y = 65.9 },
+        { area = 14, count = 545, low = 5, high = 14, x = 59.9, y = 54.7 },
+        { area = 85, count = 516, low = 5, high = 15, x = 46.9, y = 33.4 },
+        { area = 148, count = 474, low = 10, high = 21, x = 51.0, y = 35.0 },
+    },
+    [2592] = { -- Wool Cloth
+        { area = 331, count = 873, low = 18, high = 32, x = 74.7, y = 74.2 },
+        { area = 44, count = 705, low = 14, high = 27, x = 64.0, y = 56.8 },
+        { area = 11, count = 608, low = 18, high = 32, x = 46.3, y = 46.4 },
+        { area = 10, count = 592, low = 18, high = 32, x = 17.8, y = 35.5 },
+        { area = 17, count = 564, low = 14, high = 30, x = 44.8, y = 83.8 },
+        { area = 267, count = 458, low = 20, high = 32, x = 79.7, y = 43.2 },
+        { area = 406, count = 410, low = 16, high = 29, x = 73.0, y = 58.3 },
+        { area = 130, count = 376, low = 15, high = 25, x = 67.0, y = 23.3 },
+    },
+    [4306] = { -- Silk Cloth
+        { area = 33, count = 971, low = 31, high = 45, x = 46.5, y = 36.5 },
+        { area = 405, count = 575, low = 30, high = 43, x = 55.5, y = 26.1 },
+        { area = 45, count = 573, low = 30, high = 45, x = 26.1, y = 62.3 },
+        { area = 331, count = 374, low = 26, high = 40, x = 87.0, y = 59.4 },
+        { area = 36, count = 351, low = 31, high = 43, x = 37.0, y = 53.1 },
+        { area = 357, count = 323, low = 40, high = 45, x = 71.8, y = 55.0 },
+        { area = 11, count = 295, low = 26, high = 42, x = 46.3, y = 46.4 },
+        { area = 10, count = 260, low = 26, high = 40, x = 14.8, y = 36.5 },
+    },
+    [4338] = { -- Mageweave Cloth
+        { area = 33, count = 556, low = 38, high = 51, x = 44.3, y = 39.7 },
+        { area = 47, count = 436, low = 40, high = 52, x = 64.3, y = 69.9 },
+        { area = 357, count = 426, low = 40, high = 50, x = 71.8, y = 55.0 },
+        { area = 440, count = 360, low = 40, high = 50, x = 73.0, y = 46.2 },
+        { area = 4, count = 254, low = 45, high = 50, x = 68.5, y = 5.5 },
+        { area = 51, count = 235, low = 43, high = 51, x = 40.1, y = 39.3 },
+        { area = 16, count = 211, low = 44, high = 51, x = 44.8, y = 22.5 },
+        { area = 45, count = 122, low = 38, high = 45, x = 21.6, y = 67.0 },
+    },
+    [14047] = { -- Runecloth
+        { area = 139, count = 745, low = 52, high = 62, x = 74.8, y = 70.4 },
+        { area = 28, count = 697, low = 50, high = 63, x = 45.0, y = 15.7 },
+        { area = 4, count = 232, low = 51, high = 63, x = 66.0, y = 31.7 },
+        { area = 1377, count = 217, low = 55, high = 61, x = 37.8, y = 44.4 },
+        { area = 3456, count = 213, low = 60, high = 62 },
+        { area = 361, count = 202, low = 51, high = 59, x = 64.0, y = 6.8 },
+        { area = 46, count = 196, low = 50, high = 59, x = 79.2, y = 45.1 },
+        { area = 357, count = 179, low = 52, high = 55, x = 59.7, y = 42.7 },
+    },
+    [14256] = { -- Felcloth
+        { area = 361, count = 103, low = 50, high = 59, x = 42.1, y = 18.7 },
+        { area = 4, count = 85, low = 54, high = 63, x = 39.0, y = 61.8 },
+        { area = 16, count = 51, low = 51, high = 53, x = 66.0, y = 16.5 },
+        { area = 618, count = 35, low = 57, high = 61, x = 61.0, y = 79.8 },
+        { area = 2557, count = 10, low = 55, high = 60 },
+        { area = 46, count = 8, low = 55, high = 55, x = 42.3, y = 44.7 },
+        { area = 1977, count = 1, low = 61, high = 61 },
+    },
+}
